@@ -1,0 +1,42 @@
+import "server-only";
+import { createUserClient } from "@/lib/supabase/server";
+import { isRole, type Role } from "./permissions";
+
+export interface Staff {
+  id: string;
+  email: string;
+  name: string;
+  role: Role;
+}
+
+export type StaffState =
+  | { status: "not-configured" }
+  | { status: "anonymous" }
+  | { status: "no-access"; email: string }
+  | { status: "staff"; staff: Staff };
+
+/**
+ * Who is logged in, and are they ACTIVE staff? Uses getUser(), which asks the Supabase Auth
+ * server to verify the login every time (a forged cookie is rejected). The role then comes
+ * from the profiles table, never from anything the browser sends.
+ */
+export async function getStaffState(): Promise<StaffState> {
+  const supabase = await createUserClient();
+  if (!supabase) return { status: "not-configured" };
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { status: "anonymous" };
+
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("full_name, role, is_active")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  if (!profile || !profile.is_active || !isRole(profile.role)) {
+    return { status: "no-access", email: user.email ?? "" };
+  }
+  return { status: "staff", staff: { id: user.id, email: user.email ?? "", name: profile.full_name, role: profile.role } };
+}

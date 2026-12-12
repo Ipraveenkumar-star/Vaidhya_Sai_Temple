@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+/* ---------- Original temple palette: ivory, maroon, antique gold ---------- */
+@theme {
+  --color-ivory: #fbf6ea;
+  --color-cream: #f3e8cf;
+  --color-maroon: #6b1d2a;
+  --color-maroon-deep: #4a1019;
+  --color-gold: #b8892b;
+  --color-gold-soft: #e7cf94;
+  --color-gold-text: #7a5510; /* darker gold: readable on ivory (contrast > 5:1) */
+  --color-ink: #2b1a17;
+  --color-ink-soft: #5a4640;
+
+  /* Inter for Latin; Noto fonts automatically supply Tamil and Devanagari letters */
+  --font-sans: "Inter Variable", "Noto Sans Tamil Variable", "Noto Sans Devanagari Variable", system-ui, sans-serif;
+  --font-display: "Noto Serif Variable", "Noto Sans Tamil Variable", "Noto Sans Devanagari Variable", Georgia, serif;
+}
+
+html {
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  line-height: 1.7; /* Tamil and Devanagari need more line height than Latin */
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  line-height: 1.35;
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Subtle motion only, and none if the visitor asks for reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .lift { transition: transform 200ms ease, box-shadow 200ms ease; }
+  .lift:hover { transform: translateY(-2px); box-shadow: 0 8px 24px -12px rgba(74, 16, 25, 0.35); }
+}
+
+/* Decorative gold double rule */
+.gold-rule {
+  height: 6px;
+  border-top: 1px solid var(--color-gold);
+  border-bottom: 1px solid var(--color-gold);
+  opacity: 0.8;
+}

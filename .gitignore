@@ -1,0 +1,25 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# next.js build output
+/.next/
+/out/
+/build
+next-env.d.ts
+
+# testing
+/coverage
+
+# secrets — NEVER commit these
+.env
+.env.local
+.env.*.local
+*.pem
+
+# misc
+.DS_Store
+npm-debug.log*
+*.tsbuildinfo
+.vercel

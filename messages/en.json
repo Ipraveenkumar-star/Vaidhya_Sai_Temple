@@ -1,0 +1,257 @@
+{
+  "Common": {
+    "skipToContent": "Skip to main content",
+    "menu": "Menu",
+    "closeMenu": "Close menu",
+    "language": "Language",
+    "bookPooja": "Book a Pooja",
+    "donate": "Donate",
+    "viewAll": "View all",
+    "confirmWithTemple": "Please confirm with the temple",
+    "logoPlaceholder": "Temple logo placeholder",
+    "photoPlaceholder": "Photo placeholder",
+    "detailsSoon": "Details will be added soon.",
+    "notSupplied": "Not supplied yet",
+    "opensIn": "Opens in a new tab"
+  },
+  "Nav": {
+    "home": "Home",
+    "about": "About",
+    "darshan": "Darshan & Timings",
+    "dailyPooja": "Daily Pooja",
+    "poojas": "Pooja & Seva",
+    "book": "Book a Pooja",
+    "events": "Events & Festivals",
+    "donate": "Donate",
+    "gallery": "Gallery",
+    "bhajans": "Sai Bhajans",
+    "contact": "Contact & Location",
+    "policies": "Policies",
+    "primary": "Main navigation"
+  },
+  "Banner": {
+    "demo": "DEMO SITE: all names, timings and events are placeholders, not official temple information.",
+    "translation": "Tamil and Hindi text is a draft awaiting review by the temple."
+  },
+  "Chooser": {
+    "title": "Choose your language",
+    "subtitle": "You can change it any time from the top of every page.",
+    "privacy": "We remember your choice in one small cookie on your device. No tracking.",
+    "pick": "Continue in {language}"
+  },
+  "Home": {
+    "welcomeKicker": "Om Sai Ram",
+    "heroAlt": "Placeholder for the temple hero photograph",
+    "quickLinksTitle": "Quick links",
+    "quick": {
+      "darshan": "Timings and special schedules",
+      "dailyPooja": "Today's pooja timetable",
+      "book": "Request a special pooja",
+      "donate": "Support temple services",
+      "events": "Festivals and gatherings",
+      "location": "Map and directions"
+    },
+    "todayTitle": "Today at the temple",
+    "todayNote": "These times are placeholders. Please confirm with the temple before visiting.",
+    "todayEmpty": "Today's schedule will appear here once the temple confirms its timings.",
+    "eventsTitle": "Upcoming events",
+    "eventsEmpty": "Events will be announced soon.",
+    "announcementsTitle": "Announcements",
+    "announcementsEmpty": "No announcements right now.",
+    "galleryTitle": "Gallery",
+    "ctaBookTitle": "Book a special pooja",
+    "ctaBookText": "Choose a pooja and a date. Your request is confirmed only after temple management approves it.",
+    "ctaDonateTitle": "Offer a donation",
+    "ctaDonateText": "Online donations are not active yet. This demo does not collect any money."
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "text": "We could not find this page.",
+    "back": "Back to home"
+  },
+  "Footer": {
+    "address": "Address",
+    "addressUnverified": "Address to be verified with temple management.",
+    "explore": "Explore",
+    "legal": "Policies",
+    "rights": "Demo website for a college project."
+  },
+  "Page": {
+    "demoNote": "Demo content: every detail on this page is a placeholder and must be replaced with temple-approved information before launch."
+  },
+  "About": {
+    "intro": "Who we are, what we offer and the values that guide our service.",
+    "storyTitle": "Our story",
+    "storyText": "The history of the temple will be written here after temple management provides and approves it. We do not publish dates or claims that have not been confirmed.",
+    "teachingsTitle": "Words devotees remember",
+    "teachingsText": "Devotees of Shirdi Sai Baba often remember two ideas: Shraddha (faith) and Saburi (patience).",
+    "valuesTitle": "What we stand for",
+    "values": {
+      "prayer": "Prayer",
+      "prayerText": "A quiet place for daily aarti, bhajans and personal prayer.",
+      "service": "Service",
+      "serviceText": "Seva for all, including community meals and help for those in need.",
+      "community": "Community",
+      "communityText": "A welcoming home for devotees of every language and background."
+    },
+    "teamTitle": "Temple management",
+    "teamText": "Names and roles of trustees and committee members will be added once temple management approves them."
+  },
+  "Darshan": {
+    "intro": "Opening hours, visitor guidelines and accessibility information.",
+    "hoursTitle": "Weekly opening hours",
+    "day": "Day",
+    "session1": "Morning",
+    "session2": "Evening",
+    "closed": "Closed",
+    "specialTitle": "Festival days and special occasions",
+    "specialText": "Timings can change on festivals and special occasions. Changes are posted under Announcements and on the Events page.",
+    "guidelinesTitle": "Visitor guidelines",
+    "guidelines": [
+      "Please dress modestly.",
+      "Remove footwear at the place provided.",
+      "Keep mobile phones silent inside the hall.",
+      "Take photographs only where the temple allows it.",
+      "Please queue patiently and help elders and children."
+    ],
+    "accessTitle": "Accessibility",
+    "accessText": "If you need a wheelchair or other assistance, please contact the temple before your visit so it can be arranged where possible."
+  },
+  "DailyPooja": {
+    "intro": "The daily schedule of aarti and pooja, in India time.",
+    "tableTime": "Time",
+    "tableName": "Pooja",
+    "tableDays": "Days",
+    "everyDay": "Every day",
+    "onlyOn": "Only on {days}",
+    "today": "Today",
+    "empty": "The daily schedule will be published once the temple confirms its timings."
+  },
+  "Poojas": {
+    "intro": "Poojas and sevas you can offer. Some need a date request and temple approval.",
+    "offering": "Suggested offering",
+    "duration": "Duration",
+    "minutes": "{n} minutes",
+    "noFixed": "No fixed amount",
+    "needsRequest": "Advance request needed",
+    "walkIn": "No booking needed",
+    "bookCta": "Request this pooja",
+    "demoAmounts": "Amounts shown are demo values only.",
+    "empty": "The list of poojas will be published once the temple confirms it."
+  },
+  "Book": {
+    "intro": "Request a pooja or seva. A request is not a confirmed booking.",
+    "stepsTitle": "How it works",
+    "step1": "Choose a pooja and a preferred date.",
+    "step2": "Send your request with your name and phone number.",
+    "step3": "Temple management reviews it and confirms or declines it.",
+    "statusTitle": "What the statuses mean",
+    "pending": "Pending: received, waiting for temple review.",
+    "confirmed": "Confirmed: approved by the temple. Please arrive on time.",
+    "declined": "Declined: the temple could not accept this request. No offering is due.",
+    "notActive": "Online booking requests are not active in this demo yet. They will be added in a later phase. Until then, please contact the temple directly.",
+    "viewPoojas": "See poojas and sevas",
+    "contactTemple": "Contact the temple"
+  },
+  "Events": {
+    "intro": "Festivals, special bhajans and community gatherings.",
+    "upcomingTitle": "Upcoming",
+    "pastTitle": "Past events",
+    "empty": "Events will be announced soon.",
+    "at": "at"
+  },
+  "Donate": {
+    "intro": "Support the temple's prayer, meals and upkeep.",
+    "notActive": "Online donations are not active. This demo does not collect any money. Payment testing is planned for a later phase, in test mode only.",
+    "categoriesTitle": "Ways to give",
+    "safetyTitle": "Stay safe",
+    "safetyText": "Bank or UPI details are not shown here. Do not send money because of a message that says it is from the temple. Always confirm with the temple office first.",
+    "receiptsTitle": "Receipts and records",
+    "receiptsText": "How donations are recorded, and whether tax receipts are issued, will be confirmed by temple management before launch.",
+    "empty": "Donation options will be published once the temple confirms them."
+  },
+  "Gallery": {
+    "intro": "Photographs of the temple, poojas, events and festivals.",
+    "note": "Photos are placeholders. Real photographs will be added with the temple's permission, and photos of devotees only with their consent.",
+    "categories": {
+      "temple": "Temple",
+      "pooja": "Pooja",
+      "events": "Events",
+      "festivals": "Festivals"
+    },
+    "empty": "Photographs will be added soon."
+  },
+  "Bhajans": {
+    "intro": "Sai bhajans and aarti in Tamil, Hindi and English.",
+    "kinds": {
+      "aarti": "Aarti",
+      "bhajan": "Bhajan"
+    },
+    "languagesLabel": "Languages",
+    "audioSoon": "Audio coming soon",
+    "note": "Lyrics and audio are not added yet. They will be published only when the temple has the right to share them.",
+    "empty": "Bhajans will be added soon."
+  },
+  "Contact": {
+    "intro": "How to find and reach the temple.",
+    "addressTitle": "Address",
+    "phoneTitle": "Phone",
+    "emailTitle": "E-mail",
+    "whatsappTitle": "WhatsApp",
+    "mapTitle": "Map",
+    "showMap": "Show map",
+    "mapPrivacy": "Loading the map connects to Google. Nothing is loaded until you press the button.",
+    "mapFrameTitle": "Map showing the temple location",
+    "openMaps": "Open in Google Maps",
+    "directions": "Get directions",
+    "mapUnverified": "The map pin is not verified yet. Please confirm the location with the temple.",
+    "reachTitle": "How to reach us",
+    "reachText": "Katpadi Junction is a major railway station in Vellore district. Please confirm the exact distance and the best local transport with the temple.",
+    "hoursLink": "See opening hours",
+    "enquiryTitle": "Send a message",
+    "enquiryText": "An online enquiry form will be added in a later phase. Until then, please use the address above."
+  },
+  "Policies": {
+    "intro": "How we handle your information, bookings and donations.",
+    "draft": "DRAFT text for demonstration. It must be reviewed and approved by the temple and a legal adviser before launch.",
+    "privacy": {
+      "title": "Privacy",
+      "items": [
+        "We collect only what is needed: for example your name and phone number for a booking.",
+        "We do not sell your information.",
+        "Your language choice is stored in one small cookie on your device. We do not use advertising trackers.",
+        "You can ask the temple to correct or delete your information."
+      ]
+    },
+    "terms": {
+      "title": "Use of this website",
+      "items": [
+        "Information on this website is provided for devotees' convenience. Please confirm important details with the temple.",
+        "Timings and events can change without notice."
+      ]
+    },
+    "booking": {
+      "title": "Booking requests",
+      "items": [
+        "A request becomes a booking only after temple management confirms it.",
+        "The temple may decline a request, for example if a date is full.",
+        "Cancellation and refund rules will be set by the temple."
+      ]
+    },
+    "donations": {
+      "title": "Donations",
+      "items": [
+        "Donations are voluntary offerings.",
+        "Refund and receipt rules will be set by the temple before donations are enabled.",
+        "The temple will never ask for your card PIN or OTP."
+      ]
+    },
+    "accessibility": {
+      "title": "Accessibility",
+      "items": [
+        "We aim to make this website usable with a keyboard, screen readers and on small phones.",
+        "If you find a problem, please tell the temple so it can be fixed."
+      ]
+    }
+  }
+}
