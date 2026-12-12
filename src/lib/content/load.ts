@@ -4,12 +4,30 @@ import { getContent, getSiteMode, getTemple } from "@/config/temple";
 import type { SiteContent, TempleDetails } from "@/config/temple";
 import { galleryUrl } from "@/lib/supabase/env";
 import { createPublicClient } from "@/lib/supabase/public";
+<<<<<<< HEAD
+=======
+import { readStatus } from "@/lib/admin/translation";
+>>>>>>> 2955577 (Phase 4: staff content editing, translation review, staff accounts)
 import { mapContent, mapTemple } from "./mappers";
 
 export interface SiteData {
   temple: TempleDetails;
   content: SiteContent;
   source: "database" | "built-in";
+<<<<<<< HEAD
+=======
+  /** Per language: is EVERY published translated text "temple approved"? Drives the public notice. */
+  approved: Record<"ta" | "en" | "hi", boolean>;
+}
+
+const NOT_APPROVED = { ta: false, en: false, hi: false } as const;
+
+/** A language counts as approved only if there is content and every row of it is temple_approved. */
+function approvalOf(rowSets: (Record<string, unknown> | null)[][]): SiteData["approved"] {
+  const rows = rowSets.flat().filter((r): r is Record<string, unknown> => r !== null);
+  const ok = (lang: "ta" | "en" | "hi") => rows.length > 0 && rows.every((r) => readStatus(r.i18n_status)[lang] === "temple_approved");
+  return { ta: ok("ta"), en: ok("en"), hi: ok("hi") };
+>>>>>>> 2955577 (Phase 4: staff content editing, translation review, staff accounts)
 }
 
 /**
@@ -19,7 +37,11 @@ export interface SiteData {
  * `cache` means one read per page request, however many components ask.
  */
 export const loadSiteData = cache(async (): Promise<SiteData> => {
+<<<<<<< HEAD
   const builtIn: SiteData = { temple: getTemple(), content: getContent(), source: "built-in" };
+=======
+  const builtIn: SiteData = { temple: getTemple(), content: getContent(), source: "built-in", approved: { ...NOT_APPROVED } };
+>>>>>>> 2955577 (Phase 4: staff content editing, translation review, staff accounts)
   const db = createPublicClient();
   if (!db) return builtIn;
 
@@ -55,6 +77,10 @@ export const loadSiteData = cache(async (): Promise<SiteData> => {
       temple: settings.data ? mapTemple(settings.data, mode) : builtIn.temple,
       content,
       source: "database",
+<<<<<<< HEAD
+=======
+      approved: approvalOf([[settings.data ?? null], daily.data ?? [], poojas.data ?? [], events.data ?? [], announcements.data ?? [], categories.data ?? []]),
+>>>>>>> 2955577 (Phase 4: staff content editing, translation review, staff accounts)
     };
   } catch (error) {
     console.error("[content] Could not read the database; showing built-in content instead.", error instanceof Error ? error.message : error);

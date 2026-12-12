@@ -31,7 +31,12 @@
   },
   "Banner": {
     "demo": "DEMO SITE: all names, timings and events are placeholders, not official temple information.",
+<<<<<<< HEAD
     "translation": "Tamil and Hindi text is a draft awaiting review by the temple."
+=======
+    "translation": "Tamil and Hindi text is a draft awaiting review by the temple.",
+    "unapproved": "Some text on this website is still waiting for approval by the temple."
+>>>>>>> 2955577 (Phase 4: staff content editing, translation review, staff accounts)
   },
   "Chooser": {
     "title": "Choose your language",

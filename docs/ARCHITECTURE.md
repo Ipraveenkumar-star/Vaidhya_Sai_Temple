@@ -49,3 +49,16 @@ scripts/check-supabase.mjs   self-check for your project
 - Public pages: read as an anonymous visitor (RLS returns published rows only); refreshed every 5 minutes (`revalidate = 300`).
 - If Supabase is missing or unreachable the pages use `src/config/temple/*` instead; they never crash.
 - `NEXT_PUBLIC_*` values are fixed when the site is built or started: restart after editing `.env.local`.
+<<<<<<< HEAD
+=======
+
+## Phase 4 additions
+```
+src/lib/admin/       resources.ts (the 9 editable areas + who may edit) · fields.ts (strict form parser) · translation.ts (review states) · errors.ts · password.ts
+src/app/admin/(panel)/   layout (login check + navigation) · content/ (hub, list, edit, actions) · translations/ · staff/ · audit/ · account/
+supabase/migrations/0006_translation_workflow.sql   review rules enforced by the database
+```
+- One generic editor drives all 9 content areas from `resources.ts`; adding a new editable area means adding one entry there.
+- Saving writes as the LOGGED-IN person (not the server), so the database applies that person's role and the activity log records them. The secret key is used only to create/reset staff logins.
+- After a save, `revalidatePath("/[locale]", "layout")` makes the public pages refresh on the next visit.
+>>>>>>> 2955577 (Phase 4: staff content editing, translation review, staff accounts)

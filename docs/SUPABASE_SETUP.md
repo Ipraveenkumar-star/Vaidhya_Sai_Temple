@@ -161,3 +161,40 @@ Also try: **Sign out**, then open /admin again. You should be asked to sign in.
 - **Staff** log in with e-mail and password. Every admin page asks Supabase "is this login real?" AND "is this person active staff, and with what role?" before showing anything. The role is read from the database, never from the browser.
 - The **secret key** is used only inside server code (login rate limiting now; bookings and payments later). The build fails if someone imports it into browser code.
 - Wrong passwords always get the same message, and the site allows 10 attempts per visitor per 15 minutes.
+<<<<<<< HEAD
+=======
+
+---
+# Part J: Phase 4 (content editing, translation review, staff)
+
+## J1. Run the new database file
+Phase 4 adds **one** new SQL file. In Supabase → **SQL Editor** → **New query**: paste the whole of
+`supabase/migrations/0006_translation_workflow.sql` → **Run**. Wait for "Success".
+(It adds the rules: only a super admin can approve a translation; editing text sends that language back to Draft.)
+If it says something already exists, it was run before. That is fine.
+
+Quick check (new query, Run). Expect **7**:
+```sql
+select count(*) from pg_trigger where tgname like '%_i18n_workflow';
+```
+
+## J2. Update the website files
+Update your repository with `sai-temple-website-phase4.zip` ([BEGINNER_GUIDE.md](BEGINNER_GUIDE.md), section J), then `npm install`, then **restart** `npm run dev`.
+Your `.env.local` stays as it is. **Adding staff needs `SUPABASE_SECRET_KEY` filled in** (you did this in Part F).
+
+## J3. Try it (15 minutes)
+Sign in at `/admin` as the super admin, then:
+1. **Website content → Events and festivals → Add event.** Leave "Code" empty and press Save → you should see clear messages. Then fill: code `test-event`, a date, an English title, tick Published, Save. Open the public Events page (`/en/events`): the event is there within a few minutes (immediately in `npm run dev`).
+2. Open it again: the three review boxes all say **Draft**. Set Hindi to **Reviewed** and Save.
+3. Change the Tamil text and Save: the Tamil box goes back to Draft by itself.
+4. **Translation review** → click **Approve** on something → "Status updated."
+5. **Staff accounts → Add a staff member** (use a second e-mail of yours). Copy the temporary password. Open a private/incognito window, sign in as that person (role *Editor*) and check: no "Staff accounts" or "Activity log", and no Approve buttons.
+6. Back as super admin: **Activity log** → you should see your changes with the field names.
+7. **My account** → change your password.
+8. Delete your `test-event` (or untick Published).
+
+## J4. What to send me
+- "Part J done", and the result of the quick check in J1 (the number).
+- Anything that did not behave as described, with the exact text on screen.
+- Not: passwords, keys, `.env.local`.
+>>>>>>> 2955577 (Phase 4: staff content editing, translation review, staff accounts)

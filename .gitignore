@@ -23,3 +23,15 @@ next-env.d.ts
 npm-debug.log*
 *.tsbuildinfo
 .vercel
+
+.env.local
+
+.env.*
+
+!.env.example
+
+.env.local
+
+.env.*
+
+!.env.example
