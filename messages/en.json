@@ -31,12 +31,8 @@
   },
   "Banner": {
     "demo": "DEMO SITE: all names, timings and events are placeholders, not official temple information.",
-<<<<<<< HEAD
-    "translation": "Tamil and Hindi text is a draft awaiting review by the temple."
-=======
     "translation": "Tamil and Hindi text is a draft awaiting review by the temple.",
     "unapproved": "Some text on this website is still waiting for approval by the temple."
->>>>>>> 2955577 (Phase 4: staff content editing, translation review, staff accounts)
   },
   "Chooser": {
     "title": "Choose your language",
@@ -156,7 +152,9 @@
     "declined": "Declined: the temple could not accept this request. No offering is due.",
     "notActive": "Online booking requests are not active in this demo yet. They will be added in a later phase. Until then, please contact the temple directly.",
     "viewPoojas": "See poojas and sevas",
-    "contactTemple": "Contact the temple"
+    "contactTemple": "Contact the temple",
+    "statusLink": "Already sent a request? Check its status",
+    "noDatesOpen": "No dates are open for online requests right now. Please contact the temple."
   },
   "Events": {
     "intro": "Festivals, special bhajans and community gatherings.",
@@ -257,6 +255,86 @@
         "We aim to make this website usable with a keyboard, screen readers and on small phones.",
         "If you find a problem, please tell the temple so it can be fixed."
       ]
+    }
+  },
+  "Booking": {
+    "formTitle": "Request a pooja",
+    "step1": "1. Choose a pooja",
+    "step2": "2. Choose a date and time",
+    "step3": "3. Your details",
+    "chooseFirst": "Choose a pooja above to see its dates.",
+    "placesLeft": "{n, plural, one {# place left} other {# places left}}",
+    "fields": {
+      "name": "Full name",
+      "phone": "Mobile number",
+      "phoneHelp": "10-digit Indian number, or start with + and your country code. Used only to contact you about this request.",
+      "email": "E-mail (optional)",
+      "note": "Message for the temple (optional)",
+      "noteHelp": "For example, the name or gotram to use in the pooja.",
+      "understand": "I understand this is a request, not a confirmed booking. The temple will confirm or decline it."
+    },
+    "submit": "Send request",
+    "sending": "Sending…",
+    "errors": {
+      "summary": "Your request was not sent. Please fix the problems marked below.",
+      "slotRequired": "Please choose a date and time.",
+      "nameInvalid": "Please enter your full name (2 to 100 letters).",
+      "phoneInvalid": "Please enter a valid mobile number.",
+      "emailInvalid": "That e-mail address does not look right.",
+      "noteLong": "Please keep the message under 500 characters.",
+      "consentRequired": "Please tick the box to confirm you understand.",
+      "slotFull": "Sorry, that date has just filled up. Please choose another.",
+      "slotClosed": "That date is not open for requests. Please choose another.",
+      "slotPast": "That date has already passed.",
+      "duplicate": "You already have a request for that date and time.",
+      "tooManyPending": "You already have 3 requests waiting for approval. Please wait for the temple to reply before sending more.",
+      "rateLimited": "Too many attempts. Please wait a while and try again.",
+      "unavailable": "Online requests are not available right now. Please contact the temple.",
+      "generic": "Something went wrong and your request was not sent. Please try again, or contact the temple.",
+      "notFound": "We could not find a request with that reference and phone number. Please check both.",
+      "referenceInvalid": "A reference looks like SAI-1A2B3C4D.",
+      "cannotCancel": "This request can no longer be cancelled online. Please contact the temple."
+    },
+    "success": {
+      "title": "Request received",
+      "text": "Your request is waiting for the temple's approval. It is NOT confirmed yet.",
+      "reference": "Your reference",
+      "keepSafe": "Save this reference and the phone number you used. You need both to check your request.",
+      "pooja": "Pooja",
+      "when": "Date and time",
+      "checkStatus": "Check request status",
+      "another": "Make another request"
+    },
+    "status": {
+      "title": "Check your request",
+      "intro": "Enter the reference you were given and the mobile number you used.",
+      "reference": "Reference",
+      "phone": "Mobile number",
+      "check": "Check status",
+      "checking": "Checking…",
+      "labels": {
+        "pending": "Waiting for approval",
+        "confirmed": "Confirmed",
+        "rejected": "Not accepted",
+        "cancelled": "Cancelled",
+        "completed": "Completed"
+      },
+      "explain": {
+        "pending": "The temple has received your request and has not decided yet.",
+        "confirmed": "The temple has confirmed your request. Please arrive on time.",
+        "rejected": "The temple could not accept this request. No offering is due.",
+        "cancelled": "This request was cancelled.",
+        "completed": "This pooja has been completed."
+      },
+      "pooja": "Pooja",
+      "when": "Date and time",
+      "temple": "Message from the temple",
+      "cancel": "Cancel this request",
+      "cancelAsk": "Cancel this request? The place will be given to someone else.",
+      "cancelYes": "Yes, cancel it",
+      "cancelKeep": "No, keep it",
+      "cancelledOk": "Your request has been cancelled.",
+      "back": "Make a new request"
     }
   }
 }

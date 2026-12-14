@@ -49,8 +49,6 @@ scripts/check-supabase.mjs   self-check for your project
 - Public pages: read as an anonymous visitor (RLS returns published rows only); refreshed every 5 minutes (`revalidate = 300`).
 - If Supabase is missing or unreachable the pages use `src/config/temple/*` instead; they never crash.
 - `NEXT_PUBLIC_*` values are fixed when the site is built or started: restart after editing `.env.local`.
-<<<<<<< HEAD
-=======
 
 ## Phase 4 additions
 ```
@@ -61,4 +59,17 @@ supabase/migrations/0006_translation_workflow.sql   review rules enforced by the
 - One generic editor drives all 9 content areas from `resources.ts`; adding a new editable area means adding one entry there.
 - Saving writes as the LOGGED-IN person (not the server), so the database applies that person's role and the activity log records them. The secret key is used only to create/reset staff logins.
 - After a save, `revalidatePath("/[locale]", "layout")` makes the public pages refresh on the next visit.
->>>>>>> 2955577 (Phase 4: staff content editing, translation review, staff accounts)
+
+## Phase 5 additions (booking)
+```
+src/lib/booking/     phone.ts · schema.ts · errors.ts · slots.ts · slotplan.ts · whatsapp.ts · admin.ts · load.ts
+src/app/[locale]/book/        page (form) · BookingForm.tsx · actions.ts · status/ (lookup + cancel)
+src/app/admin/(panel)/bookings/   queue · [id] detail + decision · actions.ts
+src/app/admin/(panel)/slots/      open dates in bulk, capacity, close, delete
+supabase/migrations/0007_booking_rules.sql    duplicate/limit rules + devotee cancellation
+```
+- A booking request is created ONLY by our server (secret key) through the `create_booking` database function; visitors and staff cannot insert bookings directly.
+- Protection against spam: hidden bot field, 20 requests per address per hour, 6 per phone per day, 3 open requests per phone, validation on the server (never trusts the browser).
+- Status lookups and cancellations need reference AND phone, are rate limited, and give the same message whether the reference or the phone was wrong.
+- The booking page is never cached (`force-dynamic`) because availability changes constantly.
+- No e-mail/SMS provider is used (no cost). Staff share decisions with the free WhatsApp "click to chat" link; the devotee can always check their status online.

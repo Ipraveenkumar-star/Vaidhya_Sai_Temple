@@ -64,3 +64,26 @@ Shows the latest 200 changes: **who** changed **which fields** and **when**. It 
 | Nothing seems to save | Check for red messages. If none, wait a minute and try again, then tell the website administrator |
 | Your change is not on the website yet | Wait up to 5 minutes and refresh |
 | You forgot your password | Ask a super admin to **Reset password…** |
+
+## 6. Pooja bookings (super admin and booking manager)
+### How a request travels
+1. A devotee chooses a pooja and a date on the website and sends a request. They get a **reference** (like SAI-1A2B3C4D).
+2. The request **holds one place** on that date and appears in **Pooja bookings** as *Pending*. Nothing is confirmed yet.
+3. You **Confirm** or **Decline** it, optionally adding a short message the devotee will see when they check their status.
+4. If you decline or cancel, the place goes back to the date automatically.
+
+### Working the queue
+- **Pooja bookings** shows pending requests first (soonest date first). Use the status buttons to filter.
+- Click a reference to open it: you see the devotee's name, phone, message, the pooja and date, and the **history** (who did what, when).
+- **Message on WhatsApp** opens WhatsApp with a ready message in the devotee's language (with their reference and the current status). You press Send yourself. **Call** dials their number. No paid service is involved.
+- Allowed changes: *Pending → Confirmed / Declined / Cancelled*; *Confirmed → Cancelled / Completed*. Declined, Cancelled and Completed are final.
+- Devotees can cancel their own pending or confirmed request online. You will see it as *Cancelled* with "Devotee" in the history.
+
+### Booking slots (the dates devotees can pick)
+- **Booking slots → Open new dates:** choose the pooja, the time, how many places, a date range and the weekdays (for example every Thursday for 8 weeks). Dates that already exist are skipped. Devotees can only request dates up to **120 days ahead**.
+- Each date shows **"X of Y places held"**. Change the number of places or untick **Open for requests** to close a date without deleting it.
+- You cannot reduce places below the number already held, and you cannot delete a date that has requests (close it instead).
+- A pooja only appears on the booking page when it is **Published**, marked **Needs an advance request**, and has at least one open date with places left.
+
+### Privacy
+Names and phone numbers are visible only to booking managers and super admins. Do not copy them into public chats. `supabase/retention.sql` is an optional script for removing old records once temple management decides how long to keep them.

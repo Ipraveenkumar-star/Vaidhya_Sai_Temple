@@ -25,13 +25,3 @@ npm-debug.log*
 .vercel
 
 .env.local
-
-.env.*
-
-!.env.example
-
-.env.local
-
-.env.*
-
-!.env.example

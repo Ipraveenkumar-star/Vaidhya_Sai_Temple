@@ -14,11 +14,10 @@ for f in migrations/000*.sql; do run "$f"; done
 run tests/100_test_helpers.sql
 echo "--- security tests"
 $PSQL -d "$DB" -f tests/200_security_tests.sql 2>&1 | grep -E "PASS|FAIL|ERROR|==|ALL" | sed 's/^psql:[^ ]* //' 
-<<<<<<< HEAD
-=======
 echo "--- translation workflow tests"
 $PSQL -d "$DB" -f tests/210_workflow_tests.sql 2>&1 | grep -E "PASS|FAIL|ERROR|==|ALL" | sed 's/^psql:[^ ]* //'
->>>>>>> 2955577 (Phase 4: staff content editing, translation review, staff accounts)
+echo "--- booking rule tests"
+$PSQL -d "$DB" -f tests/220_booking_rules_tests.sql 2>&1 | grep -E "PASS|FAIL|ERROR|==|ALL" | sed 's/^psql:[^ ]* //'
 echo "--- concurrency test"
 bash tests/300_concurrency_test.sh "$DB"
 

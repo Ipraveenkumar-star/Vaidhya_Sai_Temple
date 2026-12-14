@@ -44,10 +44,7 @@ Creating a booking, looking one up, and rate limiting run only on our server (se
 - Every row of demo data has `is_demo = true`; `supabase/clear_demo.sql` removes it all before launch.
 
 ## How it was tested
-<<<<<<< HEAD
-120 automated database checks (security rules, booking logic, a race test and the seed) run on a local PostgreSQL 16 that imitates Supabase's roles. Real Supabase differs in small ways, so your first run in the dashboard is the final check.
-=======
-138 automated database checks (security rules, translation workflow, booking logic, a race test and the seed) run on a local PostgreSQL 16 that imitates Supabase's roles. Real Supabase differs in small ways, so your first run in the dashboard is the final check.
+166 automated database checks (security rules, translation workflow, booking rules and cancellation, slot management, a race test and the seed) run on a local PostgreSQL 16 that imitates Supabase's roles. Real Supabase differs in small ways, so your first run in the dashboard is the final check.
 
 ## Translation review rules (migration 0006)
 Per language: `draft → reviewed → temple_approved`.
@@ -57,4 +54,12 @@ Per language: `draft → reviewed → temple_approved`.
 4. Editing one language never changes another language's state.
 5. Our server and the seed script (no logged-in person) are not restricted.
 Applies to: temple_settings, pages, announcements, daily_poojas, pooja_types, events, donation_categories.
->>>>>>> 2955577 (Phase 4: staff content editing, translation review, staff accounts)
+
+## Booking rules (migration 0007)
+- Pending and confirmed requests hold a place; declining, cancelling or a devotee cancelling gives it back (never twice).
+- One phone number cannot hold the same slot twice, and can have at most 3 pending requests for future dates.
+- Slots more than 120 days ahead cannot be requested; past, closed or full slots refuse requests.
+- The same request key sent twice returns the same booking (double-click safe), even under simultaneous requests.
+- A devotee can cancel their own pending or confirmed request (reference + phone must both match), up to the day itself.
+- Staff cannot edit `booked_count` by hand; a slot cannot hold fewer places than requests already using it; a slot with requests cannot be deleted (close it instead).
+- `supabase/retention.sql` is an OPTIONAL manual clean-up for old personal data once the temple decides retention periods.

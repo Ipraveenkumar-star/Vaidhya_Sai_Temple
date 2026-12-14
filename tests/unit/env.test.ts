@@ -1,10 +1,3 @@
-<<<<<<< HEAD
-import { afterEach, describe, expect, it } from "vitest";
-import { galleryUrl, getPublicEnv, getSecretKey, isSupabaseConfigured } from "@/lib/supabase/env";
-
-const KEYS = ["NEXT_PUBLIC_SUPABASE_URL", "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", "NEXT_PUBLIC_SUPABASE_ANON_KEY", "SUPABASE_SECRET_KEY", "SUPABASE_SERVICE_ROLE_KEY"];
-afterEach(() => KEYS.forEach((k) => delete process.env[k]));
-=======
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { galleryUrl, getPublicEnv, getSecretKey, isSupabaseConfigured } from "@/lib/supabase/env";
 
@@ -13,7 +6,6 @@ const saved: Record<string, string | undefined> = {};
 // Start every test with NO Supabase settings, whatever the developer's shell has set; restore afterwards.
 beforeEach(() => KEYS.forEach((k) => { saved[k] = process.env[k]; delete process.env[k]; }));
 afterEach(() => KEYS.forEach((k) => { if (saved[k] === undefined) delete process.env[k]; else process.env[k] = saved[k]; }));
->>>>>>> 2955577 (Phase 4: staff content editing, translation review, staff accounts)
 
 describe("Supabase settings", () => {
   it("is 'not configured' when nothing is set", () => {

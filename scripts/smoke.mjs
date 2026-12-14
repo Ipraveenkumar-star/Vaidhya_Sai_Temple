@@ -84,6 +84,17 @@ check(/Disallow: \//.test(html), "robots.txt blocks all crawlers in demo mode");
 r = await get("/sitemap.xml"); html = await r.text();
 check(r.status === 200 && html.includes("/ta/about") && html.includes("hreflang") || html.includes("xhtml:link"), "sitemap lists pages with language alternates");
 
+// Phase 5: the booking status page exists in every language and is not indexed
+for (const l of locales) {
+  r = await get(`/${l}/book/status`);
+  html = await r.text();
+  check(r.status === 200, `/${l}/book/status 200`, r.status);
+  check(html.includes("noindex"), `/${l}/book/status is noindex`);
+  check((html.match(/<h1/g) ?? []).length === 1, `/${l}/book/status has exactly one h1`);
+}
+r = await get("/en/book"); html = await r.text();
+check(/<form[^>]*>[\s\S]*name="slotId"/.test(html) === false, "/en/book: no booking form is shown when the database is not connected");
+
 // Security headers
 r = await get("/en");
 check(r.headers.get("x-content-type-options") === "nosniff", "security header: nosniff");

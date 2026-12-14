@@ -30,7 +30,7 @@ export default async function AdminDashboard({ searchParams }: { searchParams: P
   const show = (n: number | null) => (n === null ? "–" : String(n));
 
   const stats = [
-    ...(canBookings ? [{ label: "Pending booking requests", value: show(pending) }] : []),
+    ...(canBookings ? [{ label: "Pending booking requests", value: show(pending), href: "/admin/bookings?status=pending" }] : []),
     ...(canEnquiries ? [{ label: "New enquiries", value: show(newEnquiries) }] : []),
     { label: "Events (visible to you)", value: show(events) },
   ];
@@ -46,7 +46,7 @@ export default async function AdminDashboard({ searchParams }: { searchParams: P
         {stats.map((s) => (
           <li key={s.label} className="rounded-xl border border-gold/50 bg-ivory p-5">
             <p className="text-3xl font-semibold text-maroon">{s.value}</p>
-            <p className="text-sm text-ink-soft">{s.label}</p>
+            <p className="text-sm text-ink-soft">{"href" in s && s.href ? <Link href={s.href} className="underline decoration-gold underline-offset-4">{s.label}</Link> : s.label}</p>
           </li>
         ))}
       </ul>

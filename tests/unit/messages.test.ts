@@ -25,8 +25,9 @@ describe.each([["ta", ta], ["hi", hi]])("%s translations", (_name, messages) => 
   });
   it("keeps {placeholders} identical to English", () => {
     for (const [k, v] of Object.entries(flat)) {
-      const want = (base[k].match(/\{\w+\}/g) ?? []).sort();
-      expect((v.match(/\{\w+\}/g) ?? []).sort(), k).toEqual(want);
+      // Variable names inside {…}: "{n}" and the "n" of "{n, plural, …}" both count.
+      const vars = (t: string) => [...t.matchAll(/\{(\w+)(?=[,}])/g)].map((m) => m[1]).sort();
+      expect(vars(v), k).toEqual(vars(base[k]));
     }
   });
   it("is really in the right script (not copied English)", () => {

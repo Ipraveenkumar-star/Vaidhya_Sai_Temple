@@ -161,8 +161,6 @@ Also try: **Sign out**, then open /admin again. You should be asked to sign in.
 - **Staff** log in with e-mail and password. Every admin page asks Supabase "is this login real?" AND "is this person active staff, and with what role?" before showing anything. The role is read from the database, never from the browser.
 - The **secret key** is used only inside server code (login rate limiting now; bookings and payments later). The build fails if someone imports it into browser code.
 - Wrong passwords always get the same message, and the site allows 10 attempts per visitor per 15 minutes.
-<<<<<<< HEAD
-=======
 
 ---
 # Part J: Phase 4 (content editing, translation review, staff)
@@ -197,4 +195,36 @@ Sign in at `/admin` as the super admin, then:
 - "Part J done", and the result of the quick check in J1 (the number).
 - Anything that did not behave as described, with the exact text on screen.
 - Not: passwords, keys, `.env.local`.
->>>>>>> 2955577 (Phase 4: staff content editing, translation review, staff accounts)
+
+---
+# Part K: Phase 5 (pooja booking requests)
+
+## K1. Run the new database file
+Supabase → **SQL Editor** → **New query** → paste the whole of `supabase/migrations/0007_booking_rules.sql` → **Run** → "Success".
+Quick check (expect **1**):
+```sql
+select count(*) from pg_indexes where indexname = 'bookings_one_live_request_per_phone_slot';
+```
+
+## K2. Update the website and restart
+Update your repository with `sai-temple-website-phase5.zip`, run `npm install`, then restart `npm run dev`.
+**Booking needs `SUPABASE_SECRET_KEY` in `.env.local`.** Without it the Book page shows the information page and says online requests are not available.
+
+## K3. Try it as a devotee (10 minutes)
+1. Sign in at `/admin` → **Booking slots → Open new dates**: pick a published pooja that has "Needs an advance request" ticked, time 08:00, 5 places, a date range of two weeks, tick Thursday, **Create slots**.
+2. Open the public page `/en/book`. Choose the pooja and a date. Fill your name and your **own** mobile number, tick the box, **Send request**. You get a reference.
+3. `/en/book/status`: enter the reference and number. You should see **Waiting for approval**.
+4. Try again with the same number and date: you should be told you already have a request.
+5. Open `/ta/book` and `/hi/book` and check the wording.
+
+## K4. Try it as staff
+1. **Pooja bookings** → open your request → write a short message → **Confirm this request**.
+2. Check the devotee page again: **Confirmed** and your message.
+3. Click **Message on WhatsApp** (opens WhatsApp with a prepared message; do not send it unless you want to).
+4. Make a second request, then **Decline** it: the date shows the place free again.
+5. On the status page, cancel a pending request as the devotee: the staff list shows it as Cancelled.
+
+## K5. What to send me
+- "Part K done" and the number from K1.
+- Anything that behaved differently, with the exact words on screen.
+- Not: passwords, keys, `.env.local`, or other people's phone numbers.
